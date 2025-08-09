@@ -1,15 +1,19 @@
-import AboutFounder from "./components/AboutFounder";
-import EventsSection from "./components/EventsSection";
 import Hero from "./components/Hero";
-import ServicesSection from "./components/ServicesSection";
-
+import LeadershipSection from "./components/LeadershipSection";
+import AboutJamiaKarimia from "./components/AboutJamiaKarimia";
+// import ContactSection from "./pages/page";
+import EventsSection from "./components/EventSec";
+import Books from "./components/Books";
 export default function HomePage() {
   return (
     <div>
       <Hero />
-      <AboutFounder />
-      <ServicesSection />
-      <EventsSection />
+      <AboutJamiaKarimia />
+       <EventsSection />
+      <LeadershipSection />
+     
+      <Books />
+      {/* <ContactSection /> */}
     </div>
   );
 }

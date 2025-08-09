@@ -41,7 +41,9 @@ export default {
         gradientTo: "#C0C0C0", // Silver
       },
       fontFamily: {
-        montserrat: ["Montserrat", "sans-serif"],
+        Monterch_Serif: ["'Marcellus'", "serif"],  // or closest match if Monterch not available
+        Montserrat: ["Montserrat", "sans-serif"],
+        Open_Sans: ["Open Sans", "sans-serif"],
       },
     },
   },
