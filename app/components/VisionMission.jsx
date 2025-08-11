@@ -24,7 +24,7 @@ function CircleCard({ item, position }) {
       viewport={{ once: true }}
       variants={{
         rest: { scale: 1, opacity: 1, transition: { duration: 0.3 } },
-        hover: { scale: 1.25, transition: { duration: 0.3, ease: "easeOut"} },
+        hover: { scale: 1.25, transition: { duration: 0.3, ease: "easeOut" } },
       }}
       className={`bg-gradient-to-br from-[#A55155] via-[#97020B] to-[#88181C]
         rounded-full shadow-2xl border-4 border-[#A55155]/40
@@ -75,7 +75,7 @@ export default function VisionMission() {
         </h2>
         <p className="text-base sm:text-lg text-[#4A0E10] font-[Open_Sans] ">
           Rooted in tradition and inspired by faith, our mission and vision work
-          together to shape leaders for a brighter tomorrow.
+          together to shape leaders for a brighter tomorrow....
         </p>
       </div>
 
