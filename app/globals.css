@@ -1,7 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Poppins:wght@400;600&display=swap');
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
 body {
   font-family: 'Poppins', sans-serif;
+ 
 }
 
 .font-urdu {
