@@ -7,13 +7,16 @@ import { FaYoutube, FaLinkedin, FaInstagram } from "react-icons/fa";
 import Link from "next/link";
 
 const menuItems = [
-  { label: "About Us", path: "/aboutUs" },
-  { label: "Institutions", links: ["Jamia Schools", "Madrasa", "Library"] },
+  { label: "About Us", path: "/about-us" },
+   { label: "Infra", path: "/infrastructure" },
+  { label: "Events", path: "/events" },
+  { label: "Institutions",path: "/institutes" },
   {
     label: "Curriculum",
-    links: ["Islamic Studies", "Matric", "Dars-e-Nizami"],
+    links: ["admission", "scholarship", "degree", "courses"],
   },
-  { label: "Media", links: ["Gallery", "Videos", "Events"] },
+  { label: "Accomodations", path: "/accomodations" },
+
   { label: "Contact", path: "/contact" },
 ];
 
@@ -120,57 +123,50 @@ export default function Navbar() {
 
           {/* Menu */}
           <nav className="hidden md:flex items-center gap-6 text-lg font-[Rubik] font-medium text-white">
-            {menuItems.map((item, idx) => (
-              <div key={idx} className="relative">
-                {item.links ? (
-                  <>
-                    <button
-                      type="button"
-                      className="flex items-center gap-1 hover:text-[#97020B] transition-colors duration-300 cursor-pointer"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveDropdown((prev) =>
-                          prev === idx ? null : idx
-                        );
-                      }}
-                    >
-                      {item.label}
-                      <ChevronDown className="w-4 h-4 transition-transform duration-300" />
-                    </button>
+        {menuItems.map((item, idx) => (
+  <div key={idx} className="relative">
+    {item.links ? (
+      <>
+        {/* Dropdown Button */}
+        <button
+          type="button"
+          className="flex items-center gap-1 hover:text-[#97020B] transition-colors duration-300 cursor-pointer"
+          onClick={(e) => {
+            e.stopPropagation();
+            setActiveDropdown((prev) => (prev === idx ? null : idx));
+          }}
+        >
+          {item.label}
+          <ChevronDown className="w-4 h-4 transition-transform duration-300" />
+        </button>
 
-                    {/* Dropdown */}
-                    {activeDropdown === idx && (
-                      <div className="absolute top-full left-0 mt-2 w-44 bg-white text-[#0F172A] shadow-lg border border-[#97020B]/40 rounded-md py-2 z-50 font-[Open_Sans] animate-fadeIn">
-                        {item.links.map((link, subIdx) => (
-                          <Link
-                            key={subIdx}
-                            href={
-                              link.toLowerCase() === "contact"
-                                ? "/contact"
-                                : `/page/${link
-                                    .toLowerCase()
-                                    .replace(/\s+/g, "-")}`
-                            }
-                            className="block px-4 py-1.5 hover:bg-[#97020B]/10 hover:text-[#97020B] transition-colors duration-300"
-                            onClick={() => setActiveDropdown(null)}
-                          >
-                            {link}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  // Regular link like "Contact"
-                  <Link
-                    href={item.path}
-                    className="hover:text-[#97020B] transition-colors duration-300"
-                  >
-                    {item.label}
-                  </Link>
-                )}
-              </div>
+        {/* Dropdown List */}
+        {activeDropdown === idx && (
+          <div className="absolute top-full left-0 mt-2 w-44 bg-white text-[#0F172A] shadow-lg border border-[#97020B]/40 rounded-md py-2 z-50 font-[Open_Sans] animate-fadeIn">
+            {item.links.map((link, subIdx) => (
+              <Link
+                key={subIdx}
+                href={`/${link.toLowerCase().replace(/\s+/g, "-")}`} 
+                className="block px-4 py-1.5 hover:bg-[#97020B]/10 hover:text-[#97020B] transition-colors duration-300"
+                onClick={() => setActiveDropdown(null)} // close dropdown after click
+              >
+                {link.charAt(0).toUpperCase() + link.slice(1)}
+              </Link>
             ))}
+          </div>
+        )}
+      </>
+    ) : (
+      // Normal nav link (like Contact)
+      <Link
+        href={item.path}
+        className="hover:text-[#97020B] transition-colors duration-300"
+      >
+        {item.label}
+      </Link>
+    )}
+  </div>
+))}
 
             {/* Apply Now Button */}
             <a

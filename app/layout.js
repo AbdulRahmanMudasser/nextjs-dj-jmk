@@ -1,8 +1,7 @@
 import "./globals.css";
 
-import  Navbar  from "./components/Navbar";
-import Footer from "./components/Footer";
-
+import Navbar from "./components/layouts/Navbar";
+import Footer from "./components/layouts/Footer";
 
 export const metadata = {
   title: "Jamia Muhamdia Karimia (JMK)",
@@ -13,7 +12,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-              <Navbar />
+        <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />
       </body>

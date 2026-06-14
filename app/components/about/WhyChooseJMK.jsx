@@ -80,19 +80,26 @@ export default function MissionPath() {
               </motion.div>
 
               {/* Text block */}
-              <div
-                className="flex-1 p-6 rounded-xl shadow-lg text-white"
-                style={{
-                  backgroundColor: reason.bg,
-                  clipPath:
-                    i % 2 === 0
-                      ? "polygon(0 0, 100% 15%, 100% 85%, 0% 100%)"
-                      : "polygon(0 15%, 100% 0, 100% 100%, 0 85%)",
-                }}
-              >
-                <h3 className="font-[Rubik] text-xl mb-2">{reason.title}</h3>
-                <p className="text-white/90 text-sm">{reason.description}</p>
-              </div>
+              {/* Text block */}
+<div
+  className="flex-1 p-6 rounded-xl shadow-lg text-white 
+             sm:max-w-md lg:max-w-sm"
+  style={{
+    backgroundColor: reason.bg,
+    clipPath:
+      i % 2 === 0
+        ? "polygon(0 0, 100% 15%, 100% 85%, 0% 100%)"
+        : "polygon(0 15%, 100% 0, 100% 100%, 0 85%)",
+  }}
+>
+  <h3 className="font-[Rubik] text-lg md:text-base lg:text-lg mb-2">
+    {reason.title}
+  </h3>
+  <p className="text-white/90 text-sm md:text-xs lg:text-sm leading-snug">
+    {reason.description}
+  </p>
+</div>
+
             </motion.div>
           ))}
         </div>
